@@ -13,7 +13,9 @@ from langchain_core.documents import Document
 
 load_dotenv()
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb+srv://aryan:techbro@cluster0.q72ahr.mongodb.net/?appName=Cluster0")
+MONGO_URI = os.getenv("MONGO_URI")
+if not MONGO_URI:
+    raise EnvironmentError("MONGO_URI is not set. Add it to your .env file.")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", os.getenv("GEMINI_API_KEY"))
 
 # ── Payer + Clinical Rules ──────────────────────────────────────────────────

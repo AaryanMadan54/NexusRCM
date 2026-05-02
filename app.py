@@ -177,7 +177,7 @@ with st.sidebar:
     google_key = st.text_input("Google API Key", type="password", placeholder="AIza...")
     mongo_uri = st.text_input("MongoDB URI", type="password",
                               placeholder="mongodb+srv://...",
-                              value="mongodb+srv://aryan:techbro@cluster0.q72ahr.mongodb.net/?appName=Cluster0")
+                              value=os.getenv("MONGO_URI", ""))
     voyage_key = st.text_input("Voyage API Key (optional)", type="password", placeholder="pa-...")
 
     if st.button("💾 Save Config"):

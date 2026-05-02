@@ -36,7 +36,9 @@ from tools import (
 )
 
 # ── Config ────────────────────────────────────────────────────────────────
-MONGO_URI = os.getenv("MONGO_URI", "mongodb+srv://aryan:techbro@cluster0.q72ahr.mongodb.net/?appName=Cluster0")
+MONGO_URI = os.getenv("MONGO_URI")
+if not MONGO_URI:
+    raise EnvironmentError("MONGO_URI is not set. Add it to your .env file.")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
 
 TOOLS = [search_billing_rules, power_search, lookup_denial_resolution, check_prior_auth_requirement]

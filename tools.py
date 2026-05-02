@@ -10,7 +10,9 @@ from langchain_voyageai import VoyageAIEmbeddings
 from langchain_mongodb import MongoDBAtlasVectorSearch
 from langchain_core.tools import tool
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb+srv://aryan:techbro@cluster0.q72ahr.mongodb.net/?appName=Cluster0")
+MONGO_URI = os.getenv("MONGO_URI")
+if not MONGO_URI:
+    raise EnvironmentError("MONGO_URI is not set. Add it to your .env file.")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 VOYAGE_API_KEY = os.getenv("VOYAGE_API_KEY")
 
